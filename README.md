@@ -38,28 +38,28 @@ TBC-ML-Pipeline/
 
 ## Material System
 
-### YSZ (Yttria-Stabilized Zirconia) — Thermal Barrier Coating
-*   **Thickness:** 0.5, 1.0, 1.5, 2.0 mm.
-*   **Properties randomized ±20% per variant:**
-    *   Thermal conductivity (dense or porous curves).
-    *   Specific heat capacity.
-    *   Density.
+### YSZ (Yttria-Stabilized Zirconia) - Thermal Barrier Coating
+* **Thickness:** 0.5, 1.0, 1.5, 2.0 mm.
+* **Properties randomized ±20% per variant:**
+    * Thermal conductivity (dense or porous curves).
+    * Specific heat capacity.
+    * Density.
 
-### CMSX-4 — Single-Crystal Nickel Superalloy Substrate
-*   **Fixed thickness:** 10.0 mm.
-*   **Temperature-dependent properties:** Thermal conductivity, specific heat, and density.
-*   **No randomization applied**.
+### CMSX-4 - Single-Crystal Nickel Superalloy Substrate
+* **Fixed thickness:** 10.0 mm.
+* **Temperature-dependent properties:** Thermal conductivity, specific heat, and density.
+* **No randomization applied**.
 
 ---
 
 ## Simulation Setup
 
-*   **Solver:** ABAQUS/Standard (steady-state heat transfer).
-*   **Element type:** DC2D4 (bilinear quadrilateral). The finalized mesh uses 14 total elements (4 for the YSZ layer, 10 for the CMSX-4 substrate).
-*   **Boundary conditions:**
-    *   Hot side (YSZ bottom): **T = 1400 K**.
-    *   Cold side (CMSX-4 top): **T = 600 K**.
-*   **Effective thermal conductivity computed as:**
+* **Solver:** ABAQUS/Standard (steady-state heat transfer).
+* **Element type:** DC2D4 (bilinear quadrilateral). The finalized mesh uses 14 total elements (4 for the YSZ layer, 10 for the CMSX-4 substrate).
+* **Boundary conditions:**
+    * Hot side (YSZ bottom): **T = 1400 K**.
+    * Cold side (CMSX-4 top): **T = 600 K**.
+* **Effective thermal conductivity computed as:**
 
 ```text
 k_eff = (q * L_total) / ΔT
@@ -71,10 +71,10 @@ where `q` is area-weighted average heat flux [W/mm²], `L_total` is total coatin
 
 ## Dataset
 
-*   **Total variants generated:** 512 (4 thicknesses × 128 random samples).
-*   **Successful simulations:** 512 / 512.
-*   **Training set:** 412 samples.
-*   **Test set:** 100 samples.
+* **Total variants generated:** 512 (4 thicknesses × 128 random samples).
+* **Successful simulations:** 512 / 512.
+* **Training set:** 412 samples.
+* **Test set:** 100 samples.
 
 ### ML Features
 
@@ -85,7 +85,7 @@ where `q` is area-weighted average heat flux [W/mm²], `L_total` is total coatin
 | `ysz_k_avg` | Average YSZ thermal conductivity [W/mm·K] |
 | `ysz_cp_avg` | Average YSZ specific heat [mJ/tonne·K] |
 
-**Target:** `k_effective` — effective thermal conductivity of the full TBC system [W/mm·K].
+**Target:** `k_effective` - effective thermal conductivity of the full TBC system [W/mm·K].
 
 ---
 
@@ -124,8 +124,8 @@ python run_pipeline.py
 
 | Situation | What happens |
 |-----------|-------------|
-| ABAQUS found on PATH | Full pipeline: generate cards → simulate → train model |
-| ABAQUS not found | Stages 1–2 skipped; pre-built `results/dataset.json` is used for training |
+| ABAQUS found on PATH | Full pipeline: generate cards -> simulate -> train model |
+| ABAQUS not found | Stages 1-2 skipped; pre-built `results/dataset.json` is used for training |
 
 No manual configuration required.
 
@@ -133,7 +133,7 @@ No manual configuration required.
 
 ### Manual stage-by-stage execution
 
-**-Stage 1 — Generate ABAQUS input files** *(requires ABAQUS)*
+**-Stage 1 - Generate ABAQUS input files** *(requires ABAQUS)*
 
 ```bash
 python src/generate_cards.py data/materials.json out_dir
@@ -141,10 +141,10 @@ python src/generate_cards.py data/materials.json out_dir
 
 Output: `out_dir/` containing 512 `.inp` files and `variants_manifest.json`.
 
-**Stage 2 — Run simulations and extract results**
+**Stage 2 - Run simulations and extract results**
 Output: `results/dataset.json`
 
-**Stage 3 — Train ML model**
+**Stage 3 - Train ML model**
 Output: `results/ml_results.json`, `results/ml_results.png`
 
 > If running Stage 3 manually without ABAQUS, ensure `results/dataset.json` exists.
